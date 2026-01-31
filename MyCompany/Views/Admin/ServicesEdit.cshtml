@@ -1,0 +1,78 @@
+﻿
+@model Service
+@{
+    string strTitle = "Редактироват запмись";
+    ViewBag.Title = strTitle;
+}
+<style>
+    button{
+        color:black !important;
+    }
+</style>
+<script src="https://cdn.tiny.cloud/1/k1h0vcdkuojo94tmoj19103gd91tps5i18cmeb22l0kupy8u/tinymce/8/tinymce.min.js" referrerpolicy="origin" crossorigin="anonymous"></script>
+<div>
+    <h2>@strTitle</h2>
+    <div>
+        <form asp-area="" asp-controller="Admin" asp-action="ServicesEdit" method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="Id"/>
+            <input type="hidden" asp-for="DateCreated" />
+            <input type="hidden" asp-for="Photo" />
+
+            <div asp-validation-summary="All"></div>
+            <div class="div-box">
+                <select asp-for="ServiceCategoryId">
+                    <option value="">...выберите из списка...</option>
+                    @foreach(ServiceCategory entity in ViewBag.ServiceCategories)
+                    {
+                        <option value="@entity.Id">@entity.Title</option>           
+                    }
+                </select>
+                <span asp-validation-for="ServiceCategoryId"></span>
+            </div>
+            <div class="div-box">
+                <label asp-for="Title"></label>
+                <input asp-for="Title"/>
+                <span asp-validation-for="Title"></span>
+            </div>
+            <div class="div-box">
+                <label asp-for="Type"></label>
+                <select asp-for="Type" asp-items="Html.GetEnumSelectList<ServiceTypeEnum>()"></select>
+            </div>
+            <div class="div-box">
+                <label asp-for="DedcriptionShort"></label>
+                <input asp-for="DedcriptionShort" />
+                <span asp-validation-for="DedcriptionShort"></span>
+            </div>
+            <div class="div-box">
+                <label asp-for="Dedcription"></label>
+                <textarea asp-for="Dedcription"></textarea>
+                <span asp-validation-for="Dedcription"></span>
+            </div>
+            <div class="div-box">
+                <label asp-for="Photo"></label>
+                <input type="file" name="titleImageFile" id="titleImageFile" />
+                <div>
+                    <img class="img-block" src="~/img/@Model.Photo"/>
+                </div>
+                <span asp-validation-for="DedcriptionShort"></span>
+            </div>
+            <input type="submit" value="Сохранить"/>
+        </form>
+    </div>
+
+</div>
+
+<script>
+    tinymce.init({
+      selector: 'textarea',
+      language:'ru',
+      plugins: 'anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount',
+      toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat',
+      automatic_uploads: true,
+      images_upload_url:'/admin/SaveEditorImg',
+      images_reuse_filename: true,
+      image_dimensions: false,
+      paste_data_images: true,
+      convert_urls: false
+    });
+</script>

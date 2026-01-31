@@ -1,0 +1,24 @@
+﻿@model ServiceCategory
+@{
+    string strTitle = "Редактиование запись";
+    ViewBag.Title = strTitle;
+}
+
+<div>
+    <h2>
+        @strTitle
+    </h2>
+    <div>
+        <form asp-area="" asp-controller="Admin" asp-action="ServiceCategoriesEdit" method="post">
+            <input type="hidden" asp-for="Id"/>
+            <input type="hidden" asp-for="DateCreated" />
+            <div asp-validation-summary="All"></div>
+            <div class="div-box">
+                <label asp-for="Title"></label>
+                <Input asp-for="Title">
+                <span asp-validation-for="Title"></span>
+            </div>
+            <input type="submit" value="Сохранить"
+        </form>
+    </div>
+</div>
